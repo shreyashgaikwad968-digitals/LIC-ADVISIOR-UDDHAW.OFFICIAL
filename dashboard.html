@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard - LIC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen font-sans">
+
+    <nav class="bg-blue-800 text-white p-4 shadow-lg">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-white text-blue-800 font-bold rounded px-2 py-0.5 text-lg border-2 border-white">LIC</div>
+                <h1 class="font-bold text-lg tracking-tight ml-2">CLIENT PORTAL</h1>
+            </div>
+            <button onclick="logout()" class="text-xs bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition shadow-md">
+                LOGOUT
+            </button>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto p-6">
+        <div class="bg-white rounded-xl shadow-2xl overflow-hidden border-t-8 border-blue-600">
+            <div class="bg-blue-50 p-6 border-b border-gray-100">
+                <h2 class="text-blue-900 font-bold text-2xl uppercase tracking-tight">Active Policy Details</h2>
+                <p class="text-gray-500 text-sm">Secure Data from LIC Agent Portal</p>
+            </div>
+            
+            <div class="p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-1">
+                        <p class="text-gray-400 text-xs font-bold uppercase tracking-wider">Policy Name</p>
+                        <p class="text-2xl font-extrabold text-blue-900">Jeevan Anand (815)</p>
+                    </div>
+
+                    <div class="space-y-1">
+                        <p class="text-gray-400 text-xs font-bold uppercase tracking-wider">Policy Number</p>
+                        <p class="text-xl font-mono text-gray-700 bg-gray-50 inline-block px-2 rounded border">548201993</p>
+                    </div>
+
+                    <div class="bg-green-50 p-5 rounded-lg border-l-4 border-green-500">
+                        <p class="text-green-700 text-xs font-bold uppercase tracking-wider">Sum Assured</p>
+                        <p class="text-4xl font-black text-green-600">₹ 10,00,000</p>
+                    </div>
+
+                    <div class="bg-orange-50 p-5 rounded-lg border-l-4 border-orange-500">
+                        <p class="text-orange-700 text-xs font-bold uppercase tracking-wider">Next Premium Due</p>
+                        <p class="text-2xl font-bold text-orange-600">15th Oct 2026</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 p-4 text-center border-t border-gray-100">
+                <p class="text-gray-400 text-[10px] uppercase tracking-widest font-semibold">Security Verified • LIC Digital Services</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        // Firebase Configuration (Already filled with your keys)
+        const firebaseConfig = {
+            apiKey: "AIzaSyDkQjp2mure5dnIcMpb9s12latK8AavdCE",
+            authDomain: "lic-agent-portal-1a206.firebaseapp.com",
+            projectId: "lic-agent-portal-1a206",
+            storageBucket: "lic-agent-portal-1a206.firebasestorage.app",
+            messagingSenderId: "7666520054",
+            appId: "1:7666520054:web:a3d9cf41eec14a8021c1d7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // Security: If not logged in, go back to login page
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = "index.html";
+            }
+        });
+
+        // Logout function
+        window.logout = () => {
+            signOut(auth).then(() => {
+                window.location.href = "index.html";
+            });
+        };
+    </script>
+</body>
+</html>
