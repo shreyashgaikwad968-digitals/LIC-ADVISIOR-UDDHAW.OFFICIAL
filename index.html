@@ -46,12 +46,14 @@
 
         //
  const firebaseConfig = {
-  apiKey: "AIza...",
-  authDomain: "...",
-  projectId: "...",
-  storageBucket: "...",
-  messagingSenderId: "...",
-  appId: "..."
+  
+const firebaseConfig = {
+  apiKey: "AIzaSyAs78s8d7fsdf8s7df8s7df",
+  authDomain: "lic-portal-123.firebaseapp.com",
+  projectId: "lic-portal-123",
+  storageBucket: "lic-portal-123.appspot.com",
+  messagingSenderId: "1234567890",
+  appId: "1:1234567890:web:abc123def456"
 };
         
 
@@ -71,7 +73,7 @@
                 msg.innerText = "✅ Login Successful! Opening Portfolio...";
                 msg.className = "text-center text-sm font-medium mt-4 text-green-600";
                 
-                // For now, we stay on this page. Next step: Dashboard!
+                indow.location.href = "dashboard.html";
             } catch (error) {
                 msg.innerText = "❌ Login Failed: Check Email/Password";
                 msg.className = "text-center text-sm font-medium mt-4 text-red-600";
