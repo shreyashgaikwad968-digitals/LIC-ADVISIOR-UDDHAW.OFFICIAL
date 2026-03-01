@@ -44,18 +44,17 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-        //
- const firebaseConfig = {
-  
-const firebaseConfig = {
-  apiKey: "AIzaSyAs78s8d7fsdf8s7df8s7df",
-  authDomain: "lic-portal-123.firebaseapp.com",
-  projectId: "lic-portal-123",
-  storageBucket: "lic-portal-123.appspot.com",
-  messagingSenderId: "1234567890",
-  appId: "1:1234567890:web:abc123def456"
-};
         
+ const firebaseConfig = // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDkQjp2mure5dnIcMpb9s12latK8AavdCE",
+  authDomain: "lic-agent-portal-1a206.firebaseapp.com",
+  projectId: "lic-agent-portal-1a206",
+  storageBucket: "lic-agent-portal-1a206.firebasestorage.app",
+  messagingSenderId: "7666520054",
+  appId: "1:7666520054:web:a3d9cf41eec14a8021c1d7",
+  measurementId: "G-SQJBB7C8Y7"
+};
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -73,7 +72,11 @@ const firebaseConfig = {
                 msg.innerText = "✅ Login Successful! Opening Portfolio...";
                 msg.className = "text-center text-sm font-medium mt-4 text-green-600";
                 
-                indow.location.href = "dashboard.html";
+                // This line makes the page jump to the dashboard
+                setTimeout(() => {
+                    window.location.href = "dashboard.html";
+                }, 1000);
+
             } catch (error) {
                 msg.innerText = "❌ Login Failed: Check Email/Password";
                 msg.className = "text-center text-sm font-medium mt-4 text-red-600";
